@@ -6,7 +6,8 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, LazyMotion, domAnimation, m } from "framer-motion";
-import { ChevronDown, Sparkles, X } from "lucide-react";
+import { ChevronDown, HardHat, Sparkles, Truck, X } from "lucide-react";
+import Link from "next/link";
 import type { StageCommands } from "@/components/three/NlcWebGLStage";
 import {
   GALLERY_CARDS,
@@ -107,6 +108,18 @@ export function NlcExperience() {
     },
     [reducedMotion]
   );
+
+  // Always open "/" at the Welcome stage (never restore old mid-page scroll to #construction)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      scrollProgressRef.current = 0;
+    }
+  }, []);
 
   // Welcome intro circular portal pulse on mount
   useEffect(() => {
@@ -434,6 +447,22 @@ export function NlcExperience() {
                       reducedMotion={reducedMotion}
                     />
                   </span>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                  <Link
+                    href="/logistics"
+                    className="nlc-focus inline-flex items-center gap-2 rounded-full border border-[#4B8FD1]/55 bg-[#0B223A]/80 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#DCEBFA] transition-all hover:bg-[#164875] hover:border-[#7EB5EA]"
+                  >
+                    <Truck className="h-3.5 w-3.5 text-[#7EB5EA]" aria-hidden="true" />
+                    <span>Logistics</span>
+                  </Link>
+                  <Link
+                    href="/construction"
+                    className="nlc-focus nlc-btn-gold inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em]"
+                  >
+                    <HardHat className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Construction</span>
+                  </Link>
                 </div>
               </div>
 
