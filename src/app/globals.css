@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-nlc-sans), "Barlow", system-ui, sans-serif;
+  --font-display: var(--font-nlc-display), "Barlow Condensed", system-ui, sans-serif;
+  --font-mono: var(--font-nlc-mono), "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-nlc-gold: #D8920A;
+  --color-nlc-gold-bright: #F0A818;
+  --color-nlc-gold-deep: #9A5E00;
+  --color-nlc-steel: #164875;
+  --color-nlc-steel-bright: #2B6CA3;
+  --color-nlc-bronze: #B56B00;
+}
+
+/* =========================================================
+   NLC Dual-World Semantic Design Tokens
+   Dark World: Obsidian Studio | Light World: Alabaster Gallery
+   ========================================================= */
+:root,
+html[data-world="dark"] {
+  --bg-primary: #050507;
+  --bg-elevated: #0A0A0B;
+  --bg-surface: #16171A;
+  --bg-glass: rgba(10, 10, 14, 0.62);
+  --bg-glass-strong: rgba(8, 8, 11, 0.84);
+  --fg-primary: #F4F1EA;
+  --fg-secondary: #B7B3AA;
+  --fg-muted: #848078;
+  --border-subtle: rgba(244, 241, 234, 0.12);
+  --border-strong: rgba(216, 146, 10, 0.36);
+  --accent-gold: #F0A818;
+  --accent-gold-ink: #0A0A0B;
+  --accent-gold-text: #F0A818;
+  --accent-logistics: #4B8FD1;
+  --accent-construction: #F0A818;
+  --glow-gold: rgba(240, 168, 24, 0.18);
+  --grid-line: rgba(244, 241, 234, 0.05);
+  color-scheme: dark;
+}
+
+html[data-world="light"] {
+  --bg-primary: #F6F4EF;
+  --bg-elevated: #ECEAE4;
+  --bg-surface: #FFFFFF;
+  --bg-glass: rgba(246, 244, 239, 0.72);
+  --bg-glass-strong: rgba(246, 244, 239, 0.90);
+  --fg-primary: #111214;
+  --fg-secondary: #3E3F44;
+  --fg-muted: #5C5E66;
+  --border-subtle: rgba(17, 18, 20, 0.13);
+  --border-strong: rgba(154, 94, 0, 0.38);
+  --accent-gold: #9A5E00;
+  --accent-gold-ink: #F6F4EF;
+  --accent-gold-text: #8A5300;
+  --accent-logistics: #164875;
+  --accent-construction: #9A5E00;
+  --glow-gold: rgba(216, 146, 10, 0.14);
+  --grid-line: rgba(17, 18, 20, 0.055);
+  color-scheme: light;
+}
+
+/* Division accent token scoping (reuses shared UI primitives) */
+[data-division="logistics"] {
+  --division-accent: var(--accent-logistics);
+  --division-border: rgba(22, 72, 117, 0.42);
+  --division-glow: rgba(22, 72, 117, 0.24);
+}
+
+[data-division="construction"] {
+  --division-accent: var(--accent-construction);
+  --division-border: rgba(181, 107, 0, 0.42);
+  --division-glow: rgba(216, 146, 10, 0.22);
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--fg-primary);
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  min-height: 100svh;
+}
+
+/* Subtle architectural grain overlay */
+.nlc-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+html[data-world="light"] .nlc-grain {
+  background-image: radial-gradient(rgba(17, 18, 20, 0.04) 1px, transparent 0);
+}
+
+/* Fine hairline button hover sweep */
+.nlc-btn-gold {
+  background: linear-gradient(120deg, #C77E06 0%, #F0A818 50%, #D8920A 100%);
+  color: #070709;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nlc-btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px -10px rgba(240, 168, 24, 0.55);
+}
+
+.nlc-btn-gold:focus-visible,
+.nlc-focus:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* Masked split-text baseline */
+.nlc-split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(216, 146, 10, 0.38);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(240, 168, 24, 0.72);
+}
+
+/* Circular portal clip ring utility */
+@keyframes nlcPulseRing {
+  0%, 100% { transform: scale(1); opacity: 0.48; }
+  50% { transform: scale(1.035); opacity: 0.85; }
+}
+
+.nlc-pulse-ring {
+  animation: nlcPulseRing 4.2s ease-in-out infinite;
+}
+
+@keyframes nlcShimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+.nlc-scroll-indicator::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(180deg, var(--accent-gold), transparent);
+  margin: 0 auto;
+  animation: nlcScrollDrop 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes nlcScrollDrop {
+  0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+  35% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  70% { transform: scaleY(1); transform-origin: bottom; opacity: 0.6; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nlc-pulse-ring,
+  .nlc-scroll-indicator::after {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
